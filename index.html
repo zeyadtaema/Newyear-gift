@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A letter for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora&family=Amiri&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#4a0f1c;--deep:#35070f;--cream:#f1e6d6;--paper:#fbf6ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:repeating-linear-gradient(90deg,var(--wine) 0 6px,var(--deep) 6px 9px);color:var(--cream);font-family:Lora,Amiri,serif;text-align:center;overflow-x:hidden;min-height:100vh}
+h2{font:400 2.4rem 'Great Vibes',Amiri,cursive;margin-bottom:14px}
+#lock{position:fixed;inset:0;z-index:5;background:var(--cream);color:var(--wine);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .8s}
+#lock::before{content:"";position:absolute;top:0;left:0;right:0;height:42%;background:#e6d6bf;clip-path:polygon(0 0,100% 0,50% 100%)}
+#lock>*{position:relative}
+.seal{width:120px;height:120px;border-radius:47% 53% 50% 50%;background:var(--wine);color:var(--cream);display:grid;place-items:center;font-size:3rem;box-shadow:inset 0 0 0 10px #621a29,0 6px 14px #0005}
+input,button{font:1.1rem Lora,serif;color:var(--wine);background:none;border:0;text-align:center}
+input{border-bottom:2px solid var(--wine);width:200px;padding:8px}
+button{cursor:pointer;padding:10px 24px;border:1px solid var(--wine);border-radius:30px}
+main{max-width:430px;margin:auto;padding:30px 18px 60px;display:none}
+section{margin-bottom:56px}
+.paper{background:var(--paper);color:var(--wine);padding:28px 22px;line-height:1.8;border-radius:4px;box-shadow:0 10px 25px #0006}
+.count{display:flex;gap:8px;direction:ltr}
+.count div{flex:1;border:1px solid #f1e6d655;border-radius:12px;padding:12px 0;font-size:1.6rem}
+.count small{display:block;font-size:.75rem}
+audio{width:100%}
+figure{background:var(--paper);padding:14px 14px 34px;margin:0 8px 48px;position:relative;box-shadow:0 10px 22px #0007;transform:rotate(-2deg)}
+figure:nth-of-type(even){transform:rotate(2deg)}
+figure::before{content:"♥";position:absolute;top:-30px;left:50%;translate:-50%;font-size:3rem;color:#8c1f33;text-shadow:0 2px 4px #0008}
+img{width:100%;display:block}
+#secretBtn{background:var(--cream);width:100%;padding:36px;border-radius:6px;font:2rem 'Great Vibes',cursive}
+#secret{display:none;margin-top:14px;font:1.3rem/2 Amiri,serif}
+.star{position:fixed;color:#f1e6d6;opacity:.5;pointer-events:none;animation:t 3s infinite alternate}
+@keyframes t{to{opacity:.1}}
+@media(prefers-reduced-motion:reduce){.star{animation:none}}
+</style>
+</head>
+<body>
+
+<form id="lock">
+  <div class="seal">♥</div>
+  <input id="pass" type="password" inputmode="numeric" placeholder="passcode" aria-label="passcode">
+  <button>Open</button>
+  <p id="err" role="alert"></p>
+</form>
+
+<main>
+<section class="paper">
+  <h2>Happy New Year, my love</h2>
+  <p>Happy New Year, my love. May God keep you by my side; may you continue to make my world beautiful, remain the best thing in my life, and keep shining brightening my days, filling my heart, and serving as the light of my eyes and my very existence. I hope this new year is wonderful for both of us, and that we stay together always. I could never grow tired of you; I want to spend every year, every celebration, and every single moment of my life right by your side. I cannot imagine my life without you, you are the beautiful essence of my existence. I love you, and I adore you, ba3sha2ek ya heta mny ya aghla w kol ma leya fel donya🫂🫂🫂❤️❤️❤️❤️❤️</p>
+</section>
+
+<section dir="rtl">
+  <h2>بدايتنا</h2>
+  <p style="margin-bottom:14px">سوا من <bdi>08/10/2022</bdi> ❤️</p>
+  <div class="count">
+    <div><span id="d">0</span><small>days</small></div>
+    <div><span id="h">0</span><small>hours</small></div>
+    <div><span id="m">0</span><small>minutes</small></div>
+    <div><span id="s">0</span><small>seconds</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>press play</h2>
+  <audio id="song" src="song.mp3" controls loop preload="metadata"></audio>
+</section>
+
+<section id="photos"></section>
+
+<section>
+  <button id="secretBtn" type="button">Secret message</button>
+  <p id="secret" class="paper" dir="rtl">عمري ما حبيت ولا هحب قدك و هتفضلي في قلبي دايما و عمرو ابدا ما اسيبك او ابعد عنك و هفضل احبك طول عمري و هفضل شايفك احلي و اجمل واحدة في الدنيا بحبك🫂❤️</p>
+</section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+$('lock').onsubmit = e => {
+  e.preventDefault();
+  if ($('pass').value.trim() !== '1127') { $('err').textContent = 'Wrong passcode, try again'; return; }
+  $('lock').style.opacity = 0;
+  setTimeout(() => $('lock').remove(), 800);
+  document.querySelector('main').style.display = 'block';
+};
+
+for (let i = 1; i <= 6; i++)
+  $('photos').insertAdjacentHTML('beforeend', `<figure><img src="photo${i}.jpeg" alt="memory ${i}"></figure>`);
+
+// 8 October 2022 (months start at 0)
+const start = new Date(2022, 9, 8);
+function tick() {
+  const t = Math.floor((Date.now() - start) / 1000);
+  $('d').textContent = Math.floor(t / 86400);
+  $('h').textContent = Math.floor(t / 3600) % 24;
+  $('m').textContent = Math.floor(t / 60) % 60;
+  $('s').textContent = t % 60;
+}
+tick();
+setInterval(tick, 1000);
+
+$('secretBtn').onclick = () => $('secret').style.display = 'block';
+
+for (let i = 0; i < 25; i++)
+  document.body.insertAdjacentHTML('beforeend',
+    `<span class="star" style="left:${Math.random()*96}%;top:${Math.random()*96}%;animation-delay:${Math.random()*3}s">☆</span>`);
+</script>
+</body>
+</html>
